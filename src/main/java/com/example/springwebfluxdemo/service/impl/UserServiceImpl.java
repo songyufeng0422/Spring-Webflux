@@ -4,9 +4,12 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.springwebfluxdemo.entity.User;
 import com.example.springwebfluxdemo.mapper.UserMapper;
 import com.example.springwebfluxdemo.service.UserService;
-import lombok.extern.slf4j.Slf4j;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
@@ -14,18 +17,21 @@ import reactor.core.scheduler.Schedulers;
 import java.util.List;
 
 /**
- * User服务层实现类 使用反应式编程方式包装MyBatis的阻塞调用
+ * User service implementation class Wraps MyBatis blocking calls using reactive
+ * programming approach
  */
 @Service
-@Slf4j
 public class UserServiceImpl implements UserService {
+
+    private static final Logger log = LoggerFactory.getLogger(UserServiceImpl.class
+    );
 
     @Autowired
     private UserMapper userMapper;
 
     @Override
     public Mono<User> getUserById(Long id) {
-        // 使用subscribeOn将阻塞调用移至IO线程池
+        // Use subscribeOn to move blocking call to IO thread pool
         return Mono.defer(() -> {
             try {
                 User user = userMapper.selectById(id);
@@ -39,22 +45,21 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Flux<User> getAllUsers() {
-        // 使用subscribeOn将阻塞调用移至IO线程池
-        return Mono.defer(() -> {
+        // Use subscribeOn to move blocking call to IO thread pool
+        return Flux.defer(() -> {
             try {
                 List<User> users = userMapper.selectList(null);
-                return Mono.just(users);
+                return Flux.fromIterable(users);
             } catch (Exception e) {
                 log.error("Error getting all users", e);
-                return Mono.error(e);
+                return Flux.error(e);
             }
-        }).flatMapMany(Flux::fromIterable)
-                .subscribeOn(Schedulers.boundedElastic());
+        }).subscribeOn(Schedulers.boundedElastic());
     }
 
     @Override
     public Mono<User> getUserByUsername(String username) {
-        // 使用subscribeOn将阻塞调用移至IO线程池
+        // Use subscribeOn to move blocking call to IO thread pool
         return Mono.defer(() -> {
             try {
                 User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
@@ -68,7 +73,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Mono<User> getUserByEmail(String email) {
-        // 使用subscribeOn将阻塞调用移至IO线程池
+        // Use subscribeOn to move blocking call to IO thread pool
         return Mono.defer(() -> {
             try {
                 User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getEmail, email));
@@ -82,7 +87,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Mono<User> getUserByPhone(String phone) {
-        // 使用subscribeOn将阻塞调用移至IO线程池
+        // Use subscribeOn to move blocking call to IO thread pool
         return Mono.defer(() -> {
             try {
                 User user = userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getPhone, phone));

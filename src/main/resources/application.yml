@@ -2,24 +2,24 @@ spring:
   application:
     name: spring-webflux-demo
 
-  # 数据库配置
+  # Database configuration
   datasource:
     url: jdbc:mysql://localhost:3306/spring_web_flux?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver
 
-  # WebFlux配置
+  # WebFlux configuration
   webflux:
     base-path: /api
 
-  # Flyway配置
+  # Flyway configuration
   flyway:
     enabled: true
     baseline-on-migrate: true
     locations: classpath:db/migration
 
-# MyBatis-Plus配置
+# MyBatis-Plus configuration
 mybatis-plus:
   mapper-locations: classpath:mapper/**/*.xml
   type-aliases-package: com.example.springwebfluxdemo.entity
@@ -31,7 +31,7 @@ mybatis-plus:
       id-type: auto
       table-prefix: ''
 
-# 服务器配置
+# Server configuration
 server:
   port: 8000
   servlet:
