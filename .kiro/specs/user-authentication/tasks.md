@@ -84,7 +84,7 @@
   - Build LoginResponse with token and user information
   - _Requirements: 1.1, 1.4, 1.5_
 
-- [ ]* 4.6 Write unit tests for AuthService edge cases
+- [x] 4.6 Write unit tests for AuthService edge cases
   - Test null/empty username or password
   - Test user not found scenario
   - _Requirements: 1.3_
