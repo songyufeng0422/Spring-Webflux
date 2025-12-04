@@ -36,3 +36,8 @@ server:
   port: 8000
   servlet:
     context-path: /api
+
+# JWT configuration
+jwt:
+  secret: 5Jf8kN2pQ9rT6vW3xZ7bC4dE1gH0iK8mL5nO2pR9sU6vY3zA7bD4eG1hJ8kM5nP2
+  expiration: 86400000  # 24 hours in milliseconds
